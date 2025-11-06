@@ -1,0 +1,41 @@
+// api.proto
+syntax = "proto3";
+
+package demo;
+
+import "person.proto";
+
+// GetPerson API
+message GetPersonRequest {
+  int32 id = 1;
+}
+
+message GetPersonResponse {
+  Person person = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+// CreatePerson API
+message CreatePersonRequest {
+  Person person = 1;
+}
+
+message CreatePersonResponse {
+  int32 id = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+// ListPersons API
+message ListPersonsRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+}
+
+message ListPersonsResponse {
+  repeated Person persons = 1;
+  int32 total = 2;
+  bool success = 3;
+  string message = 4;
+}
